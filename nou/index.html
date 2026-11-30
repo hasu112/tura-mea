@@ -360,6 +360,8 @@ ol.urm li, .tile, .bani, .cod-inv, ol.jurnal li, ul.ingr li, .an { background:va
   .card, .status, .poarta-in, .top { background:var(--surface) }
 }
 
+.decor-luna { margin:-6px -4px -6px } .decor-luna svg { display:block; width:100%; height:auto; max-height:120px }
+
 .toast { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(20px + env(safe-area-inset-bottom,0px)); z-index:30; background:var(--ink); color:var(--surface); padding:10px 16px; border-radius:9px; font-weight:500; max-width:calc(100% - 32px) }
 @media (max-width:520px) { .tabs { width:100% } .tabs button { flex:1; padding:6px 2px; font-size:13px } }
 @media (max-width:420px) { .zi .d { font-size:14px } .zi .t { font-size:11px } }
@@ -941,8 +943,39 @@ function randeazaStatus() {
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+// Decor de Crăciun deasupra calendarului, doar în decembrie (desen propriu)
+const DECOR_DEC = `<svg viewBox="0 0 360 104" role="img" aria-label="Decor de Crăciun: om de zăpadă, căciulă de Moș Crăciun, globuri, brad și cadou">
+<g fill="none" stroke="#9BB7CC" stroke-width="1.6" stroke-linecap="round"><path d="M160 14v18M151 23h18M154 17l12 12M166 17l-12 12"/><path d="M228 52v14M221 59h14M223 54l10 10M233 54l-10 10"/><path d="M350 12v14M343 19h14M345 14l10 10M355 14l-10 10"/><path d="M8 14v12M2 20h12M4 16l8 8M12 16l-8 8"/></g>
+<g fill="#F2B33D" stroke="#C98A12" stroke-width="1"><path d="M112 14l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z"/><path d="M206 8l2 4.2 4.6.5-3.4 3.1.9 4.5-4.1-2.3-4.1 2.3.9-4.5-3.4-3.1 4.6-.5z"/><path d="M190 52l1.6 3.4 3.7.4-2.7 2.5.7 3.6-3.3-1.8-3.3 1.8.7-3.6-2.7-2.5 3.7-.4z"/></g>
+<g stroke="#8A8A8A" stroke-width="1"><path d="M136 0v30M300 0v20"/></g>
+<g stroke="#3A3A3A" stroke-width="1.4"><circle cx="136" cy="40" r="10" fill="#D64545"/><rect x="132" y="27.5" width="8" height="4" fill="#C9C9C9"/><path d="M128 40c3 3 13 3 16 0" fill="none" stroke="#FFFFFF"/>
+<circle cx="300" cy="29" r="9" fill="#3C8D5A"/><rect x="296.5" y="17.5" width="7" height="4" fill="#C9C9C9"/></g>
+<g stroke="#3A3A3A" stroke-width="1.5" stroke-linejoin="round">
+<path d="M22 64l-12-8M58 64l12-8" stroke="#7A4E2D" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="40" cy="84" r="18" fill="#FFFFFF"/><circle cx="40" cy="55" r="13" fill="#FFFFFF"/>
+<path d="M28 64c6 4 18 4 24 0v5c-6 3-18 3-24 0z" fill="#3C8D5A"/><path d="M46 68l4 12h-6z" fill="#3C8D5A"/>
+<path d="M27 46c2-14 22-16 26 0z" fill="#D64545"/><path d="M26 45h28v5H26z" fill="#FFFFFF"/><circle cx="53" cy="37" r="3.5" fill="#FFFFFF"/>
+<path d="M40 56l9 2.5-9 1.5z" fill="#F08A24"/>
+<path d="M80 92c4-22 16-34 34-30l-4 9c-12-2-20 6-22 21z" fill="#D64545"/><path d="M76 90h40v8H76z" fill="#FFFFFF" rx="3"/><circle cx="114" cy="66" r="5" fill="#FFFFFF"/>
+<path d="M270 18l-17 26h8l-14 20h9l-14 22h56l-14-22h9l-14-20h8z" fill="#2F7A4D"/><rect x="265" y="86" width="10" height="10" fill="#8A5A2B"/>
+<path d="M270 6l2.6 5.4 6 .7-4.4 4 1.2 5.9-5.4-3-5.4 3 1.2-5.9-4.4-4 6-.7z" fill="#F2B33D"/>
+<rect x="318" y="66" width="34" height="30" fill="#D64545"/><rect x="314" y="58" width="42" height="10" fill="#E05A5A"/><path d="M335 58v38" stroke="#F2B33D" stroke-width="5"/><path d="M335 58c-8-10-16-6-10 0zM335 58c8-10 16-6 10 0z" fill="#F2B33D"/>
+</g>
+<g fill="#FFFFFF"><circle cx="324" cy="76" r="2"/><circle cx="345" cy="72" r="2"/><circle cx="326" cy="90" r="2"/><circle cx="346" cy="88" r="2"/></g>
+<g fill="#36454F"><circle cx="35" cy="52" r="1.6"/><circle cx="45" cy="52" r="1.6"/><circle cx="40" cy="78" r="1.6"/><circle cx="40" cy="86" r="1.6"/></g>
+<g fill="#F2B33D"><circle cx="262" cy="50" r="2.4"/><circle cx="279" cy="70" r="2.4"/><circle cx="258" cy="80" r="2.4"/></g><g fill="#D64545"><circle cx="276" cy="40" r="2.4"/><circle cx="264" cy="66" r="2.4"/><circle cx="283" cy="82" r="2.4"/></g>
+<g stroke="#2F6B45" stroke-width="1.2" fill="#3C8D5A"><path d="M300 92c-6-10 4-12 8-4-4-8 6-12 8-2-6 2-10 8-16 6z"/><path d="M196 96c-6-10 4-12 8-4-4-8 6-12 8-2-6 2-10 8-16 6z"/></g>
+<g fill="#C0392B"><circle cx="304" cy="96" r="2.6"/><circle cx="309" cy="98" r="2.6"/><circle cx="200" cy="100" r="2.6"/><circle cx="205" cy="102" r="2.4"/></g>
+</svg>`;
+function decorLuna(idLuna, m) {
+  const card = $(idLuna).closest('.card'); if (!card) return;
+  let el = card.querySelector('.decor-luna');
+  if (m !== 11) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.className = 'decor-luna'; el.innerHTML = DECOR_DEC; card.insertBefore(el, card.firstChild); }
+}
 function grila(y, m, idGrid, idLuna, idSum) {
   $(idLuna).textContent = `${cap(LUNI[m])} ${y}`;
+  decorLuna(idLuna, m);
   const prima = dn(y, m, 1), ultima = dn(y, m + 1, 1) - 1, t = azi();
   const decalaj = (deLa(prima).w + 6) % 7;
   let h = '';
