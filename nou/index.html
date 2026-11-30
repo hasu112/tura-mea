@@ -122,6 +122,11 @@ h3 { font-size:17px; color:var(--muted) }
 .zi.tura.weekend .d, .zi.extra.weekend .d, .zi.sch-luat.weekend .d { color:var(--on-accent); text-decoration-color:var(--on-accent) }
 .zi.extra.weekend, .zi.sch-luat.weekend { border-color:var(--ink) }
 .zi.tura.weekend.nota::after, .zi.extra.weekend.nota::after { background:var(--on-accent) }
+.leg-det summary { list-style:none; display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; font-weight:600; color:var(--muted); padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--sticla-tare, var(--surface)) }
+.leg-det summary::-webkit-details-marker { display:none }
+.leg-det summary::after { content:'▾'; font-size:11px; transition:transform .2s }
+.leg-det[open] summary::after { transform:rotate(180deg) }
+.leg-det .legend { margin-top:10px }
 .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--muted) }
 .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; background:var(--c) }
 .luna-sum { display:flex; flex-wrap:wrap; gap:6px 18px; padding-top:10px; border-top:1px solid var(--line); font-size:15px }
@@ -457,6 +462,7 @@ ol.urm li, .tile, .bani, .cod-inv, ol.jurnal li, ul.ingr li, .an { background:va
       </div>
       <div class="dow"><span>L</span><span>Ma</span><span>Mi</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
       <div class="grid" id="grid"></div>
+      <details class="leg-det"><summary>Legendă</summary>
       <div class="legend">
         <span style="--c:var(--tura-bg)"><i style="box-shadow:inset 0 0 0 1.5px var(--tura)"></i>TURA</span>
         <span style="--c:var(--tura)"><i></i>TURA în weekend</span>
@@ -472,6 +478,7 @@ ol.urm li, .tile, .bani, .cod-inv, ol.jurnal li, ul.ingr li, .an { background:va
         <span style="--c:transparent"><i style="box-shadow:inset 0 0 0 1.5px var(--tura)"></i>SCH · schimb de tură</span>
         <span>Data subliniată = sărbătoare legală</span>
       </div>
+      </details>
       <div class="luna-sum num" id="lunaSum"></div>
       <p class="hint">Atinge o zi ca să pui CO, COS, medical, permanență, creșterea capacității, schimb sau o notă.</p>
     </div>
@@ -536,6 +543,7 @@ ol.urm li, .tile, .bani, .cod-inv, ol.jurnal li, ul.ingr li, .an { background:va
       </div>
       <p class="gh-st" id="echSt"></p>
       <div class="tabel echipa" id="echTabel"></div>
+      <details class="leg-det"><summary>Legendă</summary>
       <div class="legend">
         <span style="--c:var(--tura-bg)"><i style="box-shadow:inset 0 0 0 1.5px var(--tura)"></i>TURA</span>
         <span style="--c:var(--tura)"><i></i>tură în weekend</span>
@@ -550,6 +558,7 @@ ol.urm li, .tile, .bani, .cod-inv, ol.jurnal li, ul.ingr li, .an { background:va
         <span style="--c:var(--curs)"><i></i>Curs</span>
         <span style="--c:transparent"><i style="box-shadow:inset 0 0 0 1.5px var(--tura)"></i>SCH · schimb</span>
       </div>
+      </details>
       <p class="hint">Colegii apar aici după ce intră în echipă și își pun programul în Setări. Tabelul se actualizează singur. Tabelul se derulează spre dreapta.</p>
     </div>
     <div class="card" id="anCard">
