@@ -1,8 +1,8 @@
 // Service worker pentru versiunea de probă (folderul nou/). Ține minte paginile și bibliotecile Firebase,
 // ca aplicația să pornească și fără internet după prima intrare în cont.
-const CACHE = 'tura-mea-nou-v20';
+const CACHE = 'tura-mea-nou-v21';
 const EXT = 'tura-mea-nou-ext';
-const FISIERE = ['./', './index.html', './manifest.webmanifest'];
+const FISIERE = ['./', './index.html', './manifest.webmanifest','./ro.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FISIERE)));
