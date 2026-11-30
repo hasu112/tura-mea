@@ -980,7 +980,7 @@ function decorLuna(idLuna, m, idGrid) {
   const card = $(idLuna).closest('.card'); if (!card) return;
   let el = card.querySelector('.decor-luna');
   // 1 Decembrie: steag discret în spatele calendarului + urare, doar în ziua respectivă
-  const t = new Date(), ziNat = (m === 11 && t.getMonth() === 11 && t.getDate() === 1) || Date.now() < Date.UTC(2026, 10, 30, 11, 45); // PROBĂ până la 13:45, se scoate
+  const t = new Date(), ziNat = (m === 11 && t.getMonth() === 11 && t.getDate() === 1);
   if (idGrid) $(idGrid).classList.toggle('zi-nat', ziNat);
   let lma = card.querySelector('.lma');
   if (ziNat && !lma) { lma = document.createElement('div'); lma.className = 'lma'; lma.textContent = 'La mulți ani, România!'; card.querySelector('.cal-head').after(lma); }
