@@ -1,11 +1,12 @@
 // Service worker pentru versiunea de probă (folderul nou/). Ține minte paginile și bibliotecile Firebase,
 // ca aplicația să pornească și fără internet după prima intrare în cont.
-const CACHE = 'tura-mea-nou-v24';
+const CACHE = 'tura-mea-nou-v25';
 const EXT = 'tura-mea-nou-ext';
 const FISIERE = ['./', './index.html', './manifest.webmanifest','./ro.webp'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FISIERE)));
+  // cache:'reload' = ia fișierele direct de pe internet, nu din memoria browserului, ca versiunea nouă să fie chiar nouă
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FISIERE.map(f => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {

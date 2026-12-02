@@ -1257,7 +1257,27 @@ $('sterg').onclick = () => {
 let promptInstal = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstal = e; $('instal').hidden = false; });
 $('instal').onclick = async () => { if (!promptInstal) return; promptInstal.prompt(); await promptInstal.userChoice; promptInstal = null; $('instal').hidden = true; };
-try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+// Actualizare automată: când pe telefon ajunge o versiune nouă a aplicației, pagina se reîncarcă singură o dată,
+// ca noutățile să se vadă imediat (nu abia la a doua deschidere). Dacă omul lucrează deja de ceva vreme în aplicație,
+// reîncărcarea așteaptă până iese din aplicație. La revenirea în aplicație se caută versiuni noi și, dacă s-a schimbat ziua,
+// se redesenează totul (de ex. decorul de 1 Decembrie apare chiar dacă aplicația a rămas deschisă de ieri).
+try { (function () {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:' || /claude/.test(location.hostname)) return;
+  const pornit = Date.now(), aveaSW = !!navigator.serviceWorker.controller;
+  let deReincarcat = false, reincarcat = false, reg = null, ziua = new Date().toDateString();
+  const reincarca = () => { if (!reincarcat) { reincarcat = true; location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!aveaSW) return; // prima instalare: pagina e deja cea nouă
+    if (document.hidden || Date.now() - pornit < 15000) reincarca(); else deReincarcat = true;
+  });
+  navigator.serviceWorker.register('sw.js').then(r => { reg = r; r.update().catch(() => {}); }).catch(() => {});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (deReincarcat) reincarca(); return; }
+    if (reg) reg.update().catch(() => {});
+    const z = new Date().toDateString();
+    if (z !== ziua) { ziua = z; try { randeazaTot(); } catch (e) {} }
+  });
+})(); } catch (e) {}
 
 /* ---------- Echipa ---------- */
 const CHEIE_ECH = 'tura-mea-echipa';

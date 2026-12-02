@@ -1,6 +1,6 @@
 // Service worker: face aplicația să meargă și fără internet.
 // Când schimbi ceva în aplicație, mărește numărul versiunii de mai jos.
-const CACHE = 'tura-mea-v26';
+const CACHE = 'tura-mea-v27';
 const FONTURI = 'tura-mea-fonturi';
 const FISIERE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
@@ -9,8 +9,9 @@ self.addEventListener('install', e => {
   self.skipWaiting();
 });
 
+// La curățenie nu atingem memoria versiunii noi (folderul nou/), care stă pe același site.
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE && x !== FONTURI).map(x => caches.delete(x)))));
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE && x !== FONTURI && !x.startsWith('tura-mea-nou')).map(x => caches.delete(x)))));
   self.clients.claim();
 });
 
