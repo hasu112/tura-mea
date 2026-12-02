@@ -1,6 +1,6 @@
 // Service worker: face aplicația să meargă și fără internet.
 // Când schimbi ceva în aplicație, mărește numărul versiunii de mai jos.
-const CACHE = 'tura-mea-v27';
+const CACHE = 'tura-mea-v28';
 const FONTURI = 'tura-mea-fonturi';
 const FISIERE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
@@ -27,6 +27,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(e.request.url, { cache: 'no-cache' })
       .then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copie)); return r; })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
+      // Paginile din nou/ nu primesc pagina veche ca rezervă (ar trimite înapoi spre nou/ la nesfârșit).
+      .catch(() => caches.match(e.request).then(r => r || (url.pathname.includes('/nou/') ? Response.error() : caches.match('./index.html'))))
   );
 });

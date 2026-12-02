@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="ro">
 <meta charset="utf-8">
+<script>
+// Linkul vechi duce acum la aplicația nouă, cu cont (folderul nou/). Turele de pe telefon trec singure, fiindcă e același site.
+// Cine are nevoie totuși de aplicația veche adaugă ?vechi la sfârșitul linkului.
+// Paza cu sessionStorage oprește o eventuală buclă (de exemplu fără internet, când pagina nouă nu e încă pe telefon).
+(function () { try {
+  if (/[?&]vechi\b/.test(location.search)) return;
+  var t = Number(sessionStorage.getItem('tura-mea-redir') || 0);
+  if (Date.now() - t < 5000) return;
+  sessionStorage.setItem('tura-mea-redir', String(Date.now()));
+  location.replace('nou/' + location.search + location.hash);
+} catch (e) {} })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tura Mea</title>
 <meta name="claude:viewport-fit-sides" content="cover">
